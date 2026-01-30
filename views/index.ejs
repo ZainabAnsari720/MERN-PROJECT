@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="">
+    <% if(message.length>0){ %>
+        <div class="absolute top-5 left-1/2 -translate-x-1/2 -translate-y-1/2 p-3 rounded-md bg-red-500">
+            <span class="inline-block mt-0 mb-10 text-white">
+                <%= message %>
+            </span>
+        </div>
+        <% }%>
+    <div class="">
+        <form class="flex justify-center m-5" action="/user/register" method="post">
+            <div class=" flex flex-col w-1/2 h-full bg-zinc-600 pt-0 pb-16 pl-16 pr-16  border rounded-lg">
+                <div class="flex justify-center items-center items-center p-5 mt-0">
+                   <a class="w-1/2 p-5 text-2xl  bg-blue-600 text-center hover:bg-blue-800  tracking-tighter border rounded-lg font-serif"  href="/login">Login to existing account</a>
+                </div>
+                <hr class="">
+                <div class="  flex flex-col justify-center items-center pt-2  space-y-5 ">
+                    <h1 class="text-center text-white text-2xl">Creat new Account</h1>
+                    <input  required class="w-86 p-3 text-black bg-white outline-none border rounded-lg " type="text"
+                        placeholder="Enter our Name" name="myname">
+                    <input  required class="w-86 p-3 text-black bg-white outline-none border rounded-lg " type="text"
+                        placeholder="Enter your fatherName" name="fatherName">
+                    <input  required class="w-86 h-auto p-3 text-black bg-white outline-none border rounded-lg " type="number"
+                        placeholder="Enter  your age" min="18" name="myage">
+                    <input  required class="w-86 p-3 text-black bg-white outline-none border rounded-lg " type="text"
+                        placeholder="Enter your ID" name="myid">
+                    <input  required class="w-86 p-3 text-black bg-white outline-none border rounded-lg " type="password"
+                        id="pass" placeholder="Enter your password" name="mypassword">
+                    <label for="box">
+                        <input type="checkbox" name="box1" id="check">
+                        <span>Show password</span>
+                    </label>
+                </div>
+                    <button class="bg-blue-600 p-2 w-1/3  border rounded-lg hover:font-bold text-center m-auto mt-5" type="submit">Create</button>
+
+            </div>
+        </form>
+    </div>
+</body>
+<script>
+    let password = document.getElementById("pass")
+    let box = document.getElementById("check")
+    box.addEventListener("change", () => {
+        password.type = box.checked ? "text" : "password"
+    })
+</script>
+
+</html>

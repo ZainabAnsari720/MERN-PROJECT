@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="flex flex-col justify-center items-center relative">
+
+    <div class="flex w-full justify-between items-center pl-5 pr-5 bg-blue-600 p-5 ">
+        <div class="">
+            <a class="p-2 bg-blue-800 text-lg border rounded-lg border-zinc-600 block hover:bg-blue-700 text-white"
+                href="/admin">Home page</a>
+        </div>
+        <h1 class="text-2xl font-bold text-black text-center">Borrowers</h1>
+        <div class="">
+            <a class="p-2 bg-red-800 text-lg border rounded-lg border-zinc-600 block hover:bg-blue-700 text-white"
+                href="/admin/logout">Logout</a>
+        </div>
+    </div>
+
+    <%if(approvedloan.length>0 ){%>
+
+        <div class="allusers">
+            <% approvedloan.forEach(function(loan){%>
+                <div id="row"
+                    class="flex justify-around items-center w-full gap-20  bg-blue-300 rounded-lg p-5 h-28 mt-10">
+                    <div class="img w-20 h-20 m-2 p-2">
+                        <%if(loan.borrower.pic=="user_profile.jpg" ){%>
+                            <img class="h-full w-full object-cover border rounded-lg" src="/images/user_profile.jpg"
+                                alt="">
+                            <%}else{%>
+                                <img class="h-full w-full object-cover border rounded-lg"
+                                    src="data:image/jpeg;base64,<%= loan.borrower.pic.toString('base64')%>" alt="img">
+                                <%}%>
+
+                    </div>
+                    <div class="name">
+                        <h1 class="text-black text-2xl ">
+                            <%=loan.borrower.username%>
+                        </h1>
+                    </div>
+                    <div class="useremail">
+                        <h1 class="text-black text-xl">
+                            <%=loan.borrower.email%>
+                        </h1>
+                    </div>
+                    <div class="delete m-2">
+                        <a id="delete" class="text-black bg-green-700 p-2 rounded-lg hover:bg-green-600"
+                            href="/admin/userstatus/<%=loan.borrower._id%>">see status
+                        </a>
+                    </div>
+                </div>
+
+
+                <%})%>
+        </div>
+
+        <%}else{%>
+
+            <center class="mt-30">
+                <h1 class="text-black text-red-600 text-2xl">No users Found </h1>
+            </center>
+
+            <%}%>
+            
+</body>
+
+</html>

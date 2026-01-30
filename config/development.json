@@ -1,0 +1,8 @@
+{
+    "MongoDB":"mongodb://127.0.0.1:27017/",
+   "secrete_key":"hxhxhxhx",
+   "express-secrete":"polololo",
+   "owner-secrete":"holoholo",
+   "admin":"admin@gmail.com"
+}
+

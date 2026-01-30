@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Loan Status</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-gray-900 min-h-screen space-y-10">
+       <%if(message.length>0){%>
+        <div class="absolute top-5 left-1/2 -translate-x-1/2 -translate-y-1/2 p-3 rounded-md bg-red-500 w-1/3 text-center rounded-lg">
+            <span class="inline-block mt-1 mb-1 text-white text-2xl">
+                <%= message %>
+            </span>
+        </div>
+        <% } %>
+
+    <div>
+        <% if (user.loan[0] && user.loan.length> 0 && user.loan[0].status=="approved") { %>
+            <div class="flex justify-between items-center pl-5 pr-5 bg-blue-600 p-5">
+                <div class="">
+                    <a class="p-2 bg-blue-800 text-lg border rounded-lg border-zinc-600 block hover:bg-blue-700 text-white"
+                        href="/admin/borrowers">Go back</a>
+                </div>
+                <h1 class="text-2xl font-bold text-black text-center">Check <%=user.username%> Loan Status </h1>
+                <div class="">
+                    <a class="p-2 bg-blue-800 text-lg border rounded-lg border-zinc-600 block hover:bg-blue-700 text-white"
+                        href="/admin/alert/<%=user._id%>">Due Date Alert</a>
+                </div>
+            </div>
+            <% user.loan.forEach(function(loan, index) { %>
+                <div class="flex flex-col md:flex-row gap-6 mb-10 border-b pb-6 relative">
+
+                    <!-- Left Side: Loan Details -->
+                    <div class="relative  w-1/2">
+                        <div class="fixed top-1/6 left-1/6  space-y-4 bg-blue-100 rounded-lg p-10">
+                            <h2 class="text-xl  font-semibold text-gray-800">Loan #<%= index + 1 %>
+                            </h2>
+                            <ul class="text-gray-700 space-y-1">
+                                <li><strong>Name:</strong>
+                                    <%= loan.name %>
+                                </li>
+                                <li><strong>Amount:</strong> ₹<%= loan.amount.toLocaleString() %>
+                                </li>
+                                <li><strong>Loan Type:</strong>
+                                    <%= loan.loantype %>
+                                </li>
+                                <li><strong>Status:</strong>
+                                    <%= loan.status %>
+                                </li>
+                                <li><strong>Contact:</strong>
+                                    <%= loan.contact %>
+                                </li>
+                                <li class="w-56"><strong>Address:</strong>
+                                    <%= loan.address %>
+                                </li>
+                                <li><strong>Loan Date:</strong>
+                                    <%= new Date(loan.date).toLocaleDateString("en-IN") %>
+                                </li>
+                            </ul>
+                        </div>
+
+                    </div>
+                    <!-- Right Side: Installment Table -->
+                    <div class="md:w-1/2 p-10 mr-20 -mt-5">
+                        <h3 class="text-lg font-medium text-white mb-2 text-center">Installment Dates</h3>
+                        <table class="w-full text-white table-auto border border-gray-300 rounded-md">
+                            <thead class=" text-white">
+                                <tr>
+                                    <th class="px-4 py-2 text-left">#</th>
+                                    <th class="px-4 py-2 text-left">Due Date</th>
+                                    <th class="px-4 py-2 text-left">Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% loan.installments.forEach(function(date, i) { %>
+                                    <tr class="border-t">
+                                        <td class="px-4 py-2">
+                                            <%= i + 1 %>
+                                        </td>
+                                        <td class="px-4 py-2">
+                                            <%= date %>
+                                        </td>
+                                        <td class="px-4 py-2">₹<%= emi %>
+                                        </td>
+                                    </tr>
+                                    <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+                <% }) %>
+                    <% } else { %>
+                        <center class="mt-64">
+                            <p class="text-red-500 text-black text-2xl">No Approved Loans Found</p>
+                        </center>
+                        <% } %>
+    </div>
+
+</body>
+
+</html>

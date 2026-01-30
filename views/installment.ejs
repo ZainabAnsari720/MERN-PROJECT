@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Installment Payment</title>
+     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-gray-900 min-h-screen ">
+    <%if (user.loan[0] && user.loan[0].status=="approved" && user.loan[0].installments.length>0) { %>
+        <div class="flex w-full justify-between items-center pl-5 pr-5 bg-blue-600 p-5 ">
+            <div class="">
+                <a class="p-2 bg-blue-800 text-lg border rounded-lg border-zinc-600 block hover:bg-blue-700 text-white"
+                    href="/user/profile">Home page</a>
+            </div>
+            <h1 class="text-2xl font-bold text-black text-center">Pay your payments </h1>
+            <div class="">
+                <a class="p-2 bg-blue-800 text-lg border rounded-lg border-zinc-600 block hover:bg-blue-700 text-white"
+                    href="/user/loanstatus">Loan status</a>
+            </div>
+        </div>
+
+
+        <div class="flex justify-center items-center m-20">
+            <div class="bg-white p-6 rounded-xl shadow-lg w-full max-w-md">
+                <h2 class="text-2xl font-bold text-center text-blue-600 mb-6">Installment Payment</h2>
+
+                <form action="/user/payinstallment" method="POST" class="space-y-4">
+                    <!-- Installment Amount -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Installment Amount</label>
+                        <input type="text" name="installmentAmount" min="1000" required readonly
+                            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-blue-500 focus:border-blue-500 p-3 outline-none"
+                            value="<%=emi %>">
+                    </div>
+
+                    <!-- Current Date -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Payment Date</label>
+                        <input type="text" name="paymentDate" readonly
+                            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm bg-gray-100 text-gray-700 p-3"
+                            value="<%= loan_date %>" />
+                    </div>
+
+                    <!-- Due Date -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Installment Due Date</label>
+                        <input type="text" name="dueDate" required
+                            value="<%= new Date(user.loan[0].date).toLocaleDateString('en-US') %>"
+                            class="mt-1 block w-full rounded-md border-gray-300 p-3" />
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="pt-4">
+                        <button type="submit"
+                            class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition">
+                            Pay Installment
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+
+            <% } else { %>
+                <center class="mt-64">
+                    <h1 class="text-2xl text-red-600">Your Loan is Now Pending State</h1>
+                </center>
+
+                <% } %>
+        </div>
+
+</body>
+
+</html>

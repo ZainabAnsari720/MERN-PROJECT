@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-gray-900 ">
+       <div class="flex justify-between items-center pl-5 pr-5 bg-blue-600 p-5">
+        <div class="">
+            <a class="p-2 bg-blue-800 text-lg border rounded-lg border-zinc-600 block hover:bg-blue-700 text-white"
+                href="/admin">Home page</a>
+        </div>
+        <h1 class="text-2xl font-bold text-black text-center">Edit Your Profile Image</h1>
+       <div class="">
+            <a class="p-2 bg-red-800 text-lg border rounded-lg border-zinc-600 block hover:bg-red-700 text-white"
+                href="/admin/logout">Logout</a>
+        </div>
+    </div>
+    <form class="mt-30" action="/admin/uploadpic" method="post" enctype="multipart/form-data">
+        <% if(admin.pic=="admin_img.jpg" ){ %>
+            <div class="m-auto  h-84 w-1/3 bg-zinc-600 flex flex-col  items-center p-5 space-y-5 border rounded-lg">
+                <div class="border-zinc-400 rounded-lg w-32 h-32 mt-0">
+                    <img class="h-full w-full object-cover rounded-lg" src="/images/<%=admin.pic%> " alt="">
+                </div>
+                <input required name="image" class="ml-20" type="file">
+                <button class="bg-blue-600 p-2 w-1/3  border rounded-lg hover:font-bold text-center"
+                    type="submit">Upload</button>
+            </div>
+            <%}else{%>
+                 <div class="m-auto  h-84 w-1/3 bg-zinc-600 flex flex-col  items-center p-5 space-y-5 border rounded-lg">
+                <div class="border-zinc-400 rounded-lg w-32 h-32 mt-4">
+                    <img class="h-full w-full object-cover" src="data:image/jpeg;base64,<%= admin.pic.toString('base64')%>" alt="">
+                </div>
+                <input required name="image" class="ml-20" type="file">
+                <div class="w-full mt-10 flex justify-between items-center">
+                    <a class="bg-blue-600 p-2   border rounded-lg hover:font-bold text-center" href="/admin/defaultpic">Set default</a>
+                    <button class="bg-blue-600 p-2   border rounded-lg hover:font-bold text-center"
+                    type="submit">Upload file</button>
+                </div>
+            </div>
+           <%}%>
+    </form>
+</body>
+
+</html>
